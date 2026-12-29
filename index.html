@@ -1,59 +1,168 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DIGEN — Boshqaruv tizimi</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#202b3c}
-header{background:#17243a;color:white;padding:20px 24px;display:flex;justify-content:space-between;align-items:center}
-header h1{margin:0;font-size:25px;letter-spacing:2px}header span{font-size:13px;color:#bdc9dc}
-.container{max-width:1150px;margin:auto;padding:22px}h2{font-size:21px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin:20px 0}
-.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 10px #17243a0d}
-.card small{color:#718096}.card h2{font-size:25px;margin:12px 0 0}
-nav{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
-button{border:0;padding:11px 16px;border-radius:8px;background:#e2e8f0;color:#24334a;font-weight:bold;cursor:pointer}
-button.active,button.primary{background:#2463eb;color:white}
-.section{display:none;background:white;padding:20px;border-radius:12px;margin-top:15px}
-.section.active{display:block}input,select{padding:11px;border:1px solid #d5dce7;border-radius:7px;margin:5px 4px 10px 0;max-width:100%}
-table{width:100%;border-collapse:collapse;margin-top:15px;min-width:570px}
-th,td{text-align:left;padding:12px;border-bottom:1px solid #e8edf3}th{background:#f5f7fa}
-.table-wrap{overflow-x:auto}.note{color:#718096;font-size:13px}
-@media(max-width:600px){.container{padding:13px}header{padding:17px}.card{padding:15px}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,"Segoe UI",Arial,sans-serif;background:#f3f6fb;color:#1b2b43}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{background:linear-gradient(170deg,#0f1a33,#1c2347 55%,#2a2150);color:#fff;padding:22px 14px}
+.brand{font-size:20px;font-weight:800;letter-spacing:2px;margin:0 8px 20px}.brand small{display:block;color:#fb923c;font-size:10px;margin-top:4px}
+nav{display:grid;gap:6px}nav button{background:transparent;color:#d8defa;text-align:left;font-weight:500}
+nav button.on{background:linear-gradient(90deg,#f97316,#f43f5e);color:#fff;box-shadow:0 6px 16px #f9731659}
+header{background:#fff;border-bottom:1px solid #dce4ef;min-height:64px;padding:10px 22px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header b{font-size:18px}
+main{max-width:1500px;margin:auto;padding:22px}
+button{border:0;border-radius:8px;padding:10px 14px;margin-right:4px;background:#247fe2;color:#fff;font:600 14px Inter,"Segoe UI",Arial,sans-serif;cursor:pointer}
+#who button{background:#ede9fe;color:#5b21b6;margin-left:8px}
+.box{background:#fff;border:1px solid #dce4ef;border-radius:13px;padding:17px;margin-bottom:14px}h2{font-size:16px;color:#18375d;margin:0 0 12px}
+input,select{font:inherit;background:#fff;color:#1b2b43;padding:10px;border:1px solid #dce4ef;border-radius:8px;margin:0 6px 8px 0;max-width:100%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:14px}
+.cards .box{margin:0;border-top:3px solid #247fe2;color:#687b93;font-size:12px}.cards .box:nth-child(2){border-top-color:#f43f5e}.cards .box:nth-child(3){border-top-color:#159b70}.cards .box:nth-child(4){border-top-color:#d99a22}
+.cards b{display:block;color:#1b2b43;font-size:23px;margin-top:7px}
+.tw{overflow:auto;border:1px solid #dce4ef;border-radius:10px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #dce4ef;white-space:nowrap}th{background:#0c1b2e;color:#9eb5ce;font-size:12px}
+.bar{display:flex;height:10px;background:#e8eef7;border-radius:9px;overflow:hidden;margin:5px 0 14px}.bar i{background:#159b70}.bar u{background:#d99a22}
+.guest{display:block}.guest .side,.guest header{display:none}.guest main{max-width:420px;padding-top:12vh}.guest input,.guest main button{display:block;width:100%;margin:0 0 10px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.charts .box{text-align:center}
+.donut{width:150px;height:150px;border-radius:50%;margin:auto;display:grid;place-items:center}.donut span{background:#fff;width:100px;height:100px;border-radius:50%;display:grid;place-content:center;font-size:24px;font-weight:800}.donut small{display:block;font-size:11px;color:#687b93}
+em{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.g{background:#159b70;color:#fff}.r{background:#f43f5e;color:#fff}.tag{padding:4px 9px;border-radius:20px;font-size:12px}
+.cols{display:flex;align-items:end;gap:10px;height:180px}.cols div{flex:1;display:grid;justify-items:center;gap:4px}.cols i{width:70%;min-height:3px;border-radius:6px 6px 0 0;background:linear-gradient(#f97316,#f43f5e)}
+.ord{padding:10px 0;border-bottom:1px solid #dce4ef}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:8px 0 4px}.steps span{font-size:10px;text-align:center;border-top:6px solid #e8eef7;padding-top:4px;color:#687b93}.steps .ok{border-color:#159b70;color:#159b70}.steps .now{border-color:#f97316;color:#f97316;font-weight:700}
+@media(max-width:700px){.shell{display:block}.side{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}.side .brand{display:none}nav{display:flex;overflow-x:auto}nav button{flex:1 0 auto;text-align:center;font-size:12px;min-height:44px}main{padding:12px 12px 80px}header{padding:10px 12px}}
 </style>
 </head>
 <body>
-<header><div><h1>DIGEN</h1><span>Korxona boshqaruv tizimi</span></div><span id="today"></span></header>
-<main class="container">
-<h2>Boshqaruv paneli</h2><p class="note">Korxona faoliyati va ishchilar hisobini boshqarish.</p>
-<div class="cards">
-<div class="card"><small>Jami ishchilar</small><h2 id="workerCount">0</h2></div>
-<div class="card"><small>Bajarilgan ish</small><h2 id="totalArea">0 m²</h2></div>
-<div class="card"><small>Hisoblangan ish haqi</small><h2 id="totalPay">0 so‘m</h2></div>
+<div class="shell" id="shell">
+<aside class="side"><div class="brand">DIGEN<small>KORXONA BOSHQARUVI</small></div><nav id="nav"></nav></aside>
+<div><header><b>DIGEN</b><span id="who"></span></header><main><div id="app"></div></main></div>
 </div>
-<nav>
-<button class="active" onclick="showSection('home',this)">Bosh sahifa</button>
-<button onclick="showSection('workers',this)">Ishchilar</button>
-<button onclick="showSection('work',this)">Ish hisobi</button>
-<button onclick="showSection('reports',this)">Hisobotlar</button>
-</nav>
-<section id="home" class="section active"><h2>DIGEN tizimiga xush kelibsiz!</h2><p>Bu yerda ishchilar, bajarilgan kvadrat metr va ish haqi hisobini yuritishingiz mumkin.</p><p class="note">Ma’lumotlar hozircha ushbu brauzer qurilmasida saqlanadi.</p></section>
-<section id="workers" class="section"><h2>Ishchilar ro‘yxati</h2><input id="workerName" placeholder="Ishchi ismi"><button class="primary" onclick="addWorker()">Ishchi qo‘shish</button><div class="table-wrap"><table><thead><tr><th>№</th><th>Ishchi ismi</th></tr></thead><tbody id="workerRows"></tbody></table></div></section>
-<section id="work" class="section"><h2>Bajarilgan ishni hisoblash</h2><input id="workDate" type="date"><select id="workerSelect"><option value="">Ishchini tanlang</option></select><input id="area" type="number" min="0" step="0.01" placeholder="Kvadrat metr"><input id="price" type="number" min="0" value="20000" placeholder="1 m² narxi"><br><button class="primary" onclick="addWork()">Hisoblash va saqlash</button><p class="note">Masalan: 20 m² × 20 000 so‘m = 400 000 so‘m.</p></section>
-<section id="reports" class="section"><h2>Ishlar hisoboti</h2><div class="table-wrap"><table><thead><tr><th>Sana</th><th>Ishchi</th><th>Maydon</th><th>Narx</th><th>Jami</th></tr></thead><tbody id="reportRows"></tbody></table></div></section>
-</main>
 <script>
-function load(key){try{return JSON.parse(localStorage.getItem(key))||[]}catch(e){return []}}
-let workers=load("digen_workers"),works=load("digen_works");
-function save(){localStorage.setItem("digen_workers",JSON.stringify(workers));localStorage.setItem("digen_works",JSON.stringify(works));render()}
-function showSection(id,btn){document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active")}
-function addWorker(){let name=document.getElementById("workerName").value.trim();if(!name){alert("Ishchi ismini kiriting");return}workers.push({id:Date.now(),name});document.getElementById("workerName").value="";save()}
-function addWork(){let workerId=Number(document.getElementById("workerSelect").value),area=Number(document.getElementById("area").value),price=Number(document.getElementById("price").value),date=document.getElementById("workDate").value,worker=workers.find(w=>w.id===workerId);if(!worker){alert("Ishchini tanlang");return}if(!date||area<=0||price<0){alert("Sana, maydon va narxni to‘g‘ri kiriting");return}works.push({date,worker:worker.name,area,price,total:area*price});document.getElementById("area").value="";save();alert("Ish haqi hisoblandi!")}
-function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){document.getElementById("workerCount").textContent=workers.length;document.getElementById("totalArea").textContent=works.reduce((s,w)=>s+w.area,0).toLocaleString("uz-UZ")+" m²";document.getElementById("totalPay").textContent=works.reduce((s,w)=>s+w.total,0).toLocaleString("uz-UZ")+" so‘m";document.getElementById("workerRows").innerHTML=workers.map((w,i)=>`<tr><td>${i+1}</td><td>${escapeHTML(w.name)}</td></tr>`).join("");document.getElementById("workerSelect").innerHTML='<option value="">Ishchini tanlang</option>'+workers.map(w=>`<option value="${w.id}">${escapeHTML(w.name)}</option>`).join("");document.getElementById("reportRows").innerHTML=works.map(w=>`<tr><td>${escapeHTML(w.date)}</td><td>${escapeHTML(w.worker)}</td><td>${w.area} m²</td><td>${w.price.toLocaleString("uz-UZ")} so‘m</td><td>${w.total.toLocaleString("uz-UZ")} so‘m</td></tr>`).join("")}
-document.getElementById("today").textContent=new Date().toLocaleDateString("uz-UZ");document.getElementById("workDate").value=new Date().toISOString().slice(0,10);render();
+const ROLES={admin:"Admin",boss:"Ish boshqaruvchi",tseh:"Tseh ishchisi",ust:"O‘rnatuvchi"};
+const STAT={tseh:"Tsehda ishlab chiqarilmoqda",ready:"Tayyor",install:"O‘rnatilmoqda",done:"Tugadi"};
+let db={users:[],sheets:[],orders:[],works:[],money:[]},me=null,page="home",month="";
+try{db=JSON.parse(localStorage.getItem("digen_v2"))||db}catch(e){}
+// Eski versiyadagi ma'lumotlarni ko'chirish
+if(!db.users.length&&!db.works.length)try{
+ (JSON.parse(localStorage.getItem("digen_workers"))||[]).forEach(w=>db.users.push({id:w.id,name:w.name,role:"tseh",login:"",pass:""}));
+ (JSON.parse(localStorage.getItem("digen_works"))||[]).forEach((w,i)=>{const u=db.users.find(x=>x.name===w.worker);if(u)db.works.push({id:i+1,uid:u.id,date:w.date,area:w.area,total:w.total,paid:"",note:"Eski yozuv"})});
+}catch(e){}
+const $=id=>document.getElementById(id),val=id=>$(id).value.trim(),num=id=>Number($(id).value)||0;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const som=n=>Math.round(n).toLocaleString("uz-UZ")+" so‘m",m2=n=>+n.toFixed(2)+" m²";
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const newId=()=>Date.now()+Math.floor(Math.random()*1000),sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const user=id=>db.users.find(u=>u.id==id)||{name:"—"},boss=()=>me.role==="admin"||me.role==="boss";
+function save(){try{localStorage.setItem("digen_v2",JSON.stringify(db))}catch(e){alert("Saqlanmadi: brauzer xotirasi ishlamayapti")}render()}
+const inp=(id,ph,type="text")=>`<input id="${id}" type="${type}" placeholder="${ph}"${type==="number"?' min="0" step="any"':""}>`;
+const sel=(id,arr)=>`<select id="${id}">${arr.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("")}</select>`;
+const btn=(t,f)=>`<button onclick="${f}">${t}</button>`;
+const box=(t,h)=>`<div class="box"><h2>${t}</h2>${h}</div>`;
+const table=(head,rows)=>rows.length?`<div class="tw"><table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`:"<p>Hozircha ma’lumot yo‘q.</p>";
+const cards=a=>`<div class="cards">${a.map(([t,v])=>`<div class="box">${t}<b>${v}</b></div>`).join("")}</div>`;
+
+function stock(){const s={};db.sheets.forEach(x=>{const r=s[x.name]||(s[x.name]={in:0,t:0,out:0});r.in+=x.area;r.t+=x.ton});db.orders.forEach(o=>s[o.sheet].out+=o.area);return s}
+const staff=role=>db.users.filter(u=>u.role===role&&!u.off).map(u=>[u.id,u.name]);
+
+function login(){const u=db.users.find(u=>!u.off&&u.login&&u.login===val("l")&&u.pass===$("p").value);if(!u)return alert("Login yoki parol noto‘g‘ri");me=u;page="home";render()}
+function resetAdmin(){const a=db.users.find(u=>u.role==="admin");if(!a||!confirm("Admin logini admin, paroli 1234 qilinsinmi?"))return;db.users.forEach(u=>{if(u!==a&&u.login==="admin")u.login="admin"+u.id});a.login="admin";a.pass="1234";a.off=false;save();alert("Login: admin, parol: 1234")}
+function addUser(first){const u={id:newId(),name:val("un"),login:val("ul"),pass:$("up").value,role:first?"admin":val("ur")};
+ if(!u.name||!u.login||u.pass.length<4)return alert("Ism, login va kamida 4 belgili parol kiriting");
+ if(db.users.some(x=>x.login===u.login))return alert("Bu login band");
+ db.users.push(u);if(first)me=u;save()}
+function editUser(id){const u=user(id),l=prompt("Login:",u.login);if(!l)return;if(db.users.some(x=>x!==u&&x.login===l))return alert("Bu login band");const p=prompt("Yangi parol (kamida 4 belgi):");if(!p||p.length<4)return;u.login=l;u.pass=p;save()}
+function toggleUser(id){const u=user(id);if(u===me)return alert("O‘zingizni bloklay olmaysiz");u.off=!u.off;save()}
+function delUser(id){const u=user(id);if(me.role!=="admin"||u===me)return alert("O‘zingizni o‘chira olmaysiz");
+ if(db.works.some(w=>w.uid===id&&!w.paid))return alert("Avval "+u.name+"ga qarzni to‘lang");
+ if(db.orders.some(o=>(o.status==="tseh"&&o.tseh==id)||(o.status==="install"&&o.ust==id)))return alert("Bu xodimda tugamagan buyurtma bor");
+ if(confirm(u.name+" useri o‘chirilsinmi?")){Object.assign(u,{del:true,off:true,login:"",pass:""});save()}}
+function addSheet(){const s={id:newId(),date:today(),name:val("sn"),area:num("sa"),ton:num("st"),cost:num("sc")};
+ if(!s.name||s.area<=0||s.ton<0||s.cost<0)return alert("List nomi va kvadratini kiriting");db.sheets.push(s);save()}
+function addOrder(){const o={id:newId(),date:today(),client:val("oc"),sheet:val("os"),area:num("oa"),price:num("op"),tseh:val("ot"),rate:num("or"),ust:+val("ou"),urate:num("oi"),status:"tseh"};
+ const s=stock()[o.sheet];
+ if(!o.client||!s||!o.tseh||o.area<=0||o.rate<=0||o.urate<=0||!staff("ust").length)return alert("Mijoz, list, kvadrat, tseh ishchisi va ikkala ish haqini kiriting. O‘rnatuvchi useri ham ochilgan bo‘lishi kerak");
+ if(o.area>s.in-s.out+1e-6)return alert("Omborda yetarli list yo‘q. Qoldiq: "+m2(s.in-s.out));
+ db.orders.push(o);save()}
+const work=(o,uid,rate)=>db.works.push({id:newId(),uid:+uid,date:today(),area:o.area,total:o.area*rate,paid:"",note:o.client});
+const queue=uid=>db.orders.filter(o=>o.status==="install"&&o.ust==uid).sort((a,b)=>a.readyAt-b.readyAt);
+const place=o=>o.status==="install"?queue(o.ust).indexOf(o):0;
+const stat=o=>o.status!=="install"?STAT[o.status]:(place(o)?"Navbatda ("+place(o)+")":STAT.install)+" · "+esc(user(o.ust).name);
+// Tanlangan yoki eng kam band o'rnatuvchiga berish
+function send(o){const free=staff("ust").map(x=>x[0]).sort((a,b)=>queue(a).length-queue(b).length);const uid=free.includes(+o.ust)?+o.ust:free[0];
+ if(!uid||!o.urate){o.status="ready";return}o.ust=uid;o.readyAt=Date.now();o.status="install"}
+function next(id){const o=db.orders.find(o=>o.id===id);
+ if(o.status==="tseh"){work(o,o.tseh,o.rate);send(o)}
+ else if(o.status==="ready"){const uid=val("u"+id),rate=num("r"+id);if(!uid||rate<=0)return alert("O‘rnatuvchi va 1 m² ish haqini kiriting");o.ust=+uid;o.urate=rate;o.readyAt=Date.now();o.status="install"}
+ else if(o.status==="install"){if(place(o))return alert("Avval navbatdagi oldingi buyurtmani tugating");work(o,o.ust,o.urate);o.status="done";o.doneAt=today()}
+ save()}
+function cancel(id){if(confirm("Buyurtma bekor qilinsinmi? List omborga qaytadi.")){db.orders=db.orders.filter(o=>o.id!==id);save()}}
+function pay(id){const w=db.works.find(w=>w.id===id);if(confirm(user(w.uid).name+"ga "+som(w.total)+" berildimi?")){w.paid=today();save()}}
+function addMoney(){const x={date:today(),type:val("mt"),sum:num("ms"),note:val("mn")};if(x.sum<=0||!x.note)return alert("Summa va izohni kiriting");db.money.push(x);save()}
+
+function workTable(list){return table(["Sana","Ishchi","Buyurtma","Maydon","Haq","Holat"],list.slice().reverse().map(w=>[w.date,esc(user(w.uid).name),esc(w.note),m2(w.area),som(w.total),w.paid?"✅ Berildi "+w.paid:boss()?btn("Pul berildi",`pay(${w.id})`):"⏳ Berilmagan"]))}
+
+// Buyurtma bosqichlari
+function track(o){const q=o.status==="install"&&place(o),at=o.status==="tseh"?1:o.status==="done"?4:o.status==="install"&&!q?3:2;
+ const steps=["List olindi","Tsehda","O‘rnatishga tayyor","O‘rnatilmoqda","O‘rnatildi"];
+ return `<div class="ord"><b>${esc(o.client)}</b> · ${esc(o.sheet)}, ${m2(o.area)}<div class="steps">${steps.map((t,i)=>`<span class="${i<at||at===4?"ok":i===at?"now":""}">${t}</span>`).join("")}</div><small>${stat(o)}</small></div>`}
+const tracking=()=>box("Buyurtmalar holati",db.orders.filter(o=>o.status!=="done"||(o.doneAt||today())===today()).reverse().map(track).join("")||"Faol buyurtma yo‘q.");
+
+function donut(p,n){const t=p+n,x=t?p/t*100:0;
+ return `<div class="donut" style="background:conic-gradient(#159b70 0 ${x}%,${t?"#f43f5e":"#e8eef7"} ${x}% 100%)"><span>${Math.round(x)}%<small>berildi</small></span></div><p><em class="g"></em>Berildi: ${som(p)}<br><em class="r"></em>Qoldi: ${som(n)}</p>`}
+function columns(list){const [y,m]=(month||today()).split("-").map(Number);
+ const a=[5,4,3,2,1,0].map(i=>{const k=new Date(Date.UTC(y,m-1-i,1)).toISOString().slice(0,7);return[k,sum(list.filter(w=>w.date.startsWith(k)),w=>w.area)]});
+ const max=Math.max(1,...a.map(x=>x[1]));
+ return `<div class="cols">${a.map(([k,v])=>`<div><small>${+v.toFixed(1)}</small><i style="height:${v/max*130}px"></i><small>${k.slice(5)}.${k.slice(2,4)}</small></div>`).join("")}</div>`}
+function payAll(uid){const a=db.works.filter(w=>w.uid===uid&&!w.paid&&w.date.startsWith(month)),t=sum(a,w=>w.total);
+ if(a.length&&confirm(user(uid).name+"ga "+som(t)+" berildimi?")){a.forEach(w=>w.paid=today());save()}}
+
+function home(){
+ const mine=db.works.filter(w=>boss()||w.uid===me.id),list=mine.filter(w=>w.date.startsWith(month));
+ const paid=sum(list.filter(w=>w.paid),w=>w.total),owed=sum(list.filter(w=>!w.paid),w=>w.total);
+ let h=`<input type="month" value="${month}" onchange="month=this.value;render()"> `+btn("Barcha oylar","month='';render()");
+ h+=cards([["Bajarilgan ish",m2(sum(list,w=>w.area))],["Hisoblangan haq",som(paid+owed)],["Berildi",som(paid)],["Berish kerak",som(owed)]]);
+ if(boss())h+=tracking();
+ const people=boss()?db.users.filter(u=>u.role!=="admin"&&(!u.del||list.some(w=>w.uid===u.id))):[me];
+ const rows=people.map(u=>{const a=list.filter(w=>w.uid===u.id);return{u,area:sum(a,w=>w.area),p:sum(a.filter(w=>w.paid),w=>w.total),n:sum(a.filter(w=>!w.paid),w=>w.total)}});
+ const max=Math.max(1,...rows.map(r=>r.p+r.n));
+ h+=`<div class="charts">`+box("To‘lov holati",donut(paid,owed))+box("Oxirgi 6 oy, m²",columns(mine))+`</div>`;
+ h+=box("Ishchilar bo‘yicha",rows.map(r=>`<div>${esc(r.u.name)} · ${m2(r.area)} · ${som(r.p+r.n)}</div><div class="bar"><i style="width:${r.p/max*100}%"></i><u style="width:${r.n/max*100}%"></u></div>`).join("")||"Ishchi yo‘q.");
+ h+=box("Ishchilarga to‘lov",table(["Ishchi","Lavozim","Berildi","Berish kerak","Status","Amal"],rows.map(r=>[esc(r.u.name),ROLES[r.u.role],som(r.p),som(r.n),r.n?'<span class="tag r">Qarz bor</span>':r.p?'<span class="tag g">To‘langan</span>':"—",boss()&&r.n?btn("Hammasi berildi",`payAll(${r.u.id})`):""])));
+ h+=box("Ishlar hisobi",workTable(list));
+ if(!boss()){const a=db.orders.filter(o=>o.status!=="done"&&(me.role==="tseh"?o.tseh==me.id&&o.status==="tseh":o.ust===me.id&&o.status==="install")).sort((x,y)=>(x.readyAt||0)-(y.readyAt||0));h+=box("Mening topshiriqlarim",table(["Mijoz","List","Maydon","Holat","Amal"],a.map(o=>[esc(o.client),esc(o.sheet),m2(o.area),stat(o),place(o)?"⏳":btn(o.status==="tseh"?"Tayyor bo‘ldi":"O‘rnatildi",`next(${o.id})`)])))}
+ return h}
+
+function orders(){
+ const names=Object.keys(stock()).map(n=>[n,n]);
+ return tracking()+box("Buyurtma olish",inp("oc","Mijoz")+sel("os",[["","Listni tanlang"],...names])+inp("oa","Kvadrat m²","number")+inp("op","Buyurtma narxi (so‘m)","number")+sel("ot",[["","Tseh ishchisi"],...staff("tseh")])+inp("or","Tseh haqi, 1 m²","number")+sel("ou",[["","O‘rnatuvchi: avtomatik"],...staff("ust")])+inp("oi","O‘rnatish haqi, 1 m²","number")+btn("Qabul qilish","addOrder()"))+
+ box("Buyurtmalar",table(["Sana","Mijoz","List","Maydon","Narx","Holat","Amal"],db.orders.slice().reverse().map(o=>[o.date,esc(o.client),esc(o.sheet),m2(o.area),som(o.price),stat(o),
+  o.status==="tseh"?btn("Tayyor bo‘ldi",`next(${o.id})`)+btn("Bekor qilish",`cancel(${o.id})`):o.status==="ready"?sel("u"+o.id,[["","O‘rnatuvchi"],...staff("ust")])+inp("r"+o.id,"Haq, 1 m²","number")+btn("O‘rnatishga berish",`next(${o.id})`):o.status==="install"?(place(o)?"⏳":btn("O‘rnatildi",`next(${o.id})`)):"✅"])))}
+
+function sheets(){
+ return box("List qabul qilish",inp("sn","List nomi (masalan: Oq list)")+inp("sa","Kvadrat m²","number")+inp("st","Tonna","number")+inp("sc","Xarid summasi","number")+btn("Omborga qo‘shish","addSheet()"))+
+ box("Ombor qoldig‘i",table(["List","Kelgan","Ishlatilgan","Qoldiq","Qoldiq (≈ tonna)"],Object.entries(stock()).map(([n,s])=>[esc(n),m2(s.in),m2(s.out),m2(s.in-s.out),(s.t*(s.in-s.out)/s.in).toFixed(3)])))+
+ box("Kelgan listlar",table(["Sana","List","Maydon","Tonna","Summa"],db.sheets.slice().reverse().map(s=>[s.date,esc(s.name),m2(s.area),s.ton,som(s.cost)])))}
+
+function money(){
+ const all=[...db.money,...db.sheets.filter(s=>s.cost).map(s=>({date:s.date,type:"out",sum:s.cost,note:"List: "+s.name})),...db.works.filter(w=>w.paid).map(w=>({date:w.paid,type:"out",sum:w.total,note:"Ish haqi: "+user(w.uid).name}))].sort((a,b)=>b.date.localeCompare(a.date));
+ const i=sum(all.filter(x=>x.type==="in"),x=>x.sum),o=sum(all.filter(x=>x.type==="out"),x=>x.sum);
+ return cards([["Kirim",som(i)],["Chiqim",som(o)],["Qoldiq",som(i-o)]])+box("Kirim yoki chiqim qo‘shish",sel("mt",[["in","Kirim"],["out","Chiqim"]])+inp("ms","Summa","number")+inp("mn","Izoh (kimdan / nimaga)")+btn("Saqlash","addMoney()"))+
+ box("Harakatlar",table(["Sana","Turi","Summa","Izoh"],all.map(x=>[x.date,x.type==="in"?"Kirim":"Chiqim",som(x.sum),esc(x.note)])))}
+
+const userForm=()=>inp("un","Ism")+inp("ul","Login")+inp("up","Parol","password");
+function users(){return box("Yangi xodim",userForm()+sel("ur",Object.entries(ROLES))+btn("User ochish","addUser()"))+
+ box("Xodimlar",table(["Ism","Lavozim","Login","Amal"],db.users.filter(u=>!u.del).map(u=>[esc(u.name),ROLES[u.role],esc(u.login||"—"),btn("Login/parol",`editUser(${u.id})`)+btn(u.off?"Ochish":"Bloklash",`toggleUser(${u.id})`)+(u===me?"":btn("O‘chirish",`delUser(${u.id})`))])))}
+
+const PAGES={home:["◫ Asosiy",home],orders:["▤ Buyurtmalar",orders],sheets:["▦ Ombor",sheets],money:["⇅ Kirim-chiqim",money],users:["☑ Xodimlar",users]};
+function render(){
+ $("shell").classList.toggle("guest",!me);
+ if(!me){$("who").textContent="";$("nav").innerHTML="";$("app").innerHTML=db.users.some(u=>u.role==="admin")?box("DIGEN — tizimga kirish",inp("l","Login")+inp("p","Parol","password")+btn("Kirish","login()")+btn("Parolni unutdim","resetAdmin()")):box("Birinchi admin userini oching",userForm()+btn("Admin ochish","addUser(true)"));return}
+ const keys=me.role==="admin"?Object.keys(PAGES):me.role==="boss"?["home","orders","sheets","money"]:["home"];
+ $("who").innerHTML=esc(me.name)+" ("+ROLES[me.role]+") "+btn("Chiqish","me=null;render()");
+ $("nav").innerHTML=keys.map(k=>`<button class="${k===page?"on":""}" onclick="page='${k}';render()">${PAGES[k][0]}</button>`).join("");
+ $("app").innerHTML=PAGES[page][1]()}
+addEventListener("storage",e=>{if(e.key!=="digen_v2"||!e.newValue)return;db=JSON.parse(e.newValue);if(me)me=db.users.find(u=>u.id===me.id&&!u.off)||null;
+ if(!/INPUT|SELECT/.test(document.activeElement.tagName))render()});
+render();
 </script>
 </body>
 </html>
