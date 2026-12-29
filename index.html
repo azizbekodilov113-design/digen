@@ -1,1 +1,59 @@
 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIGEN — Boshqaruv tizimi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#202b3c}
+header{background:#17243a;color:white;padding:20px 24px;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:25px;letter-spacing:2px}header span{font-size:13px;color:#bdc9dc}
+.container{max-width:1150px;margin:auto;padding:22px}h2{font-size:21px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin:20px 0}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 10px #17243a0d}
+.card small{color:#718096}.card h2{font-size:25px;margin:12px 0 0}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+button{border:0;padding:11px 16px;border-radius:8px;background:#e2e8f0;color:#24334a;font-weight:bold;cursor:pointer}
+button.active,button.primary{background:#2463eb;color:white}
+.section{display:none;background:white;padding:20px;border-radius:12px;margin-top:15px}
+.section.active{display:block}input,select{padding:11px;border:1px solid #d5dce7;border-radius:7px;margin:5px 4px 10px 0;max-width:100%}
+table{width:100%;border-collapse:collapse;margin-top:15px;min-width:570px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #e8edf3}th{background:#f5f7fa}
+.table-wrap{overflow-x:auto}.note{color:#718096;font-size:13px}
+@media(max-width:600px){.container{padding:13px}header{padding:17px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header><div><h1>DIGEN</h1><span>Korxona boshqaruv tizimi</span></div><span id="today"></span></header>
+<main class="container">
+<h2>Boshqaruv paneli</h2><p class="note">Korxona faoliyati va ishchilar hisobini boshqarish.</p>
+<div class="cards">
+<div class="card"><small>Jami ishchilar</small><h2 id="workerCount">0</h2></div>
+<div class="card"><small>Bajarilgan ish</small><h2 id="totalArea">0 m²</h2></div>
+<div class="card"><small>Hisoblangan ish haqi</small><h2 id="totalPay">0 so‘m</h2></div>
+</div>
+<nav>
+<button class="active" onclick="showSection('home',this)">Bosh sahifa</button>
+<button onclick="showSection('workers',this)">Ishchilar</button>
+<button onclick="showSection('work',this)">Ish hisobi</button>
+<button onclick="showSection('reports',this)">Hisobotlar</button>
+</nav>
+<section id="home" class="section active"><h2>DIGEN tizimiga xush kelibsiz!</h2><p>Bu yerda ishchilar, bajarilgan kvadrat metr va ish haqi hisobini yuritishingiz mumkin.</p><p class="note">Ma’lumotlar hozircha ushbu brauzer qurilmasida saqlanadi.</p></section>
+<section id="workers" class="section"><h2>Ishchilar ro‘yxati</h2><input id="workerName" placeholder="Ishchi ismi"><button class="primary" onclick="addWorker()">Ishchi qo‘shish</button><div class="table-wrap"><table><thead><tr><th>№</th><th>Ishchi ismi</th></tr></thead><tbody id="workerRows"></tbody></table></div></section>
+<section id="work" class="section"><h2>Bajarilgan ishni hisoblash</h2><input id="workDate" type="date"><select id="workerSelect"><option value="">Ishchini tanlang</option></select><input id="area" type="number" min="0" step="0.01" placeholder="Kvadrat metr"><input id="price" type="number" min="0" value="20000" placeholder="1 m² narxi"><br><button class="primary" onclick="addWork()">Hisoblash va saqlash</button><p class="note">Masalan: 20 m² × 20 000 so‘m = 400 000 so‘m.</p></section>
+<section id="reports" class="section"><h2>Ishlar hisoboti</h2><div class="table-wrap"><table><thead><tr><th>Sana</th><th>Ishchi</th><th>Maydon</th><th>Narx</th><th>Jami</th></tr></thead><tbody id="reportRows"></tbody></table></div></section>
+</main>
+<script>
+function load(key){try{return JSON.parse(localStorage.getItem(key))||[]}catch(e){return []}}
+let workers=load("digen_workers"),works=load("digen_works");
+function save(){localStorage.setItem("digen_workers",JSON.stringify(workers));localStorage.setItem("digen_works",JSON.stringify(works));render()}
+function showSection(id,btn){document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active")}
+function addWorker(){let name=document.getElementById("workerName").value.trim();if(!name){alert("Ishchi ismini kiriting");return}workers.push({id:Date.now(),name});document.getElementById("workerName").value="";save()}
+function addWork(){let workerId=Number(document.getElementById("workerSelect").value),area=Number(document.getElementById("area").value),price=Number(document.getElementById("price").value),date=document.getElementById("workDate").value,worker=workers.find(w=>w.id===workerId);if(!worker){alert("Ishchini tanlang");return}if(!date||area<=0||price<0){alert("Sana, maydon va narxni to‘g‘ri kiriting");return}works.push({date,worker:worker.name,area,price,total:area*price});document.getElementById("area").value="";save();alert("Ish haqi hisoblandi!")}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){document.getElementById("workerCount").textContent=workers.length;document.getElementById("totalArea").textContent=works.reduce((s,w)=>s+w.area,0).toLocaleString("uz-UZ")+" m²";document.getElementById("totalPay").textContent=works.reduce((s,w)=>s+w.total,0).toLocaleString("uz-UZ")+" so‘m";document.getElementById("workerRows").innerHTML=workers.map((w,i)=>`<tr><td>${i+1}</td><td>${escapeHTML(w.name)}</td></tr>`).join("");document.getElementById("workerSelect").innerHTML='<option value="">Ishchini tanlang</option>'+workers.map(w=>`<option value="${w.id}">${escapeHTML(w.name)}</option>`).join("");document.getElementById("reportRows").innerHTML=works.map(w=>`<tr><td>${escapeHTML(w.date)}</td><td>${escapeHTML(w.worker)}</td><td>${w.area} m²</td><td>${w.price.toLocaleString("uz-UZ")} so‘m</td><td>${w.total.toLocaleString("uz-UZ")} so‘m</td></tr>`).join("")}
+document.getElementById("today").textContent=new Date().toLocaleDateString("uz-UZ");document.getElementById("workDate").value=new Date().toISOString().slice(0,10);render();
+</script>
+</body>
+</html>
